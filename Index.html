@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOUTIQUE ADEM | Dark Luxury Streetwear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --glass: rgba(255,255,255,0.08);
+            --gold: #D4AF37;
+            --dark: #0a0a0a;
+            --zinc: #18181b;
+        }
+        body { 
+            background: var(--dark); 
+            color: white; 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden;
+        }
+        .glassmorphism {
+            background: rgba(24,24,27,0.6);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass);
+        }
+        .font-mont { font-family: 'Montserrat', sans-serif; }
+        .gradient-gold { background: linear-gradient(135deg, var(--gold), #f1c40f); }
+        .cart-sidebar { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94); }
+        .cart-open .cart-sidebar { transform: translateX(0); }
+        .product-card:hover { transform: translateY(-12px); }
+    </style>
+</head>
+<body>
+
+    <nav class="glassmorphism p-6 sticky top-0 z-50 border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="font-mont text-3xl font-black tracking-tight gradient-gold bg-clip-text" style="color: transparent; -webkit-background-clip: text; background-image: linear-gradient(135deg, #D4AF37, #f1c40f);">BOUTIQUE ADEM</div>
+            <div class="flex items-center space-x-6">
+                <a href="#products" class="text-zinc-300 hover:text-white font-medium transition-all">Shop</a>
+                <button onclick="toggleCart()" class="relative p-3 rounded-xl hover:bg-white/10 transition-all">
+                    <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden" data-aos="fade">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 to-black/90 z-10"></div>
+        <img src="fond.jpg" class="absolute inset-0 w-full h-full object-cover" alt="Boutique Adem">
+        <div class="relative z-20 text-center px-6 max-w-4xl mx-auto" data-aos="zoom-in" data-aos-delay="200">
+            <h1 class="font-mont text-6xl md:text-8xl font-black mb-8 leading-tight opacity-95">NOUVELLE COLLECTION 2026</h1>
+            <p class="text-xl md:text-2xl mb-12 opacity-80 leading-relaxed">Vêtements premium pour l'urban style. Édition limitée.</p>
+            <a href="#products" class="gradient-gold text-black font-bold py-6 px-12 rounded-3xl text-xl uppercase tracking-wider shadow-2xl hover:shadow-gold/50 transform hover:-translate-y-2 transition-all inline-block">Découvrir</a>
+        </div>
+    </section>
+
+    <section id="products" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-24" data-aos="fade-up">
+            <h2 class="font-mont text-5xl md:text-6xl font-black mb-6 gradient-gold bg-clip-text" style="color: transparent; -webkit-background-clip: text; background-image: linear-gradient(135deg, #D4AF37, #f1c40f);">NOS PIÈCES</h2>
+            <p class="text-xl opacity-80 max-w-2xl mx-auto">Sélection exclusive streetwear de luxe</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="product-grid">
+            </div>
+    </section>
+
+    <div id="cart-overlay" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden" onclick="toggleCart()"></div>
+    <div class="cart-sidebar glassmorphism fixed right-0 top-0 h-full w-96 max-w-full z-50 p-8 overflow-y-auto">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="font-mont text-3xl font-black">Panier</h2>
+            <button onclick="toggleCart()" class="p-2 hover:bg-white/10 rounded-xl transition-all">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="space-y-6 mb-12"></div>
+        <div class="glassmorphism p-6 rounded-3xl border-t border-zinc-700">
+            <div class="flex justify-between text-xl font-bold mb-6">
+                <span>Total</span>
+                <span id="cart-total">0 DZD</span>
+            </div>
+            <a id="whatsapp-btn" href="#" class="block w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-6 rounded-3xl text-xl uppercase tracking-wider text-center shadow-2xl hover:shadow-green-500/50 transform hover:-translate-y-1 transition-all">
+                COMMANDER VIA WHATSAPP
+            </a>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // Liste des produits avec tes fichiers locaux
+        const products = [
+            {id: 1, name: 'Bomber Noir Supreme', price: 6000, img: 'veste.jpg', sizes: ['S','M','L','XL']},
+            {id: 2, name: 'Jeans Slim Black', price: 5000, img: 'jean.jpg', sizes: ['28','30','32','34']},
+            {id: 3, name: 'Hoodie Oversize Grey', price: 3500, img: 'sweat.jpg', sizes: ['S','M','L','XL']},
+            {id: 4, name: 'Bottes Chelsea Cuir', price: 9000, img: 'bottes.jpg', sizes: ['41','42','43','44']},
+            {id: 5, name: 'Cargo Pants Khaki', price: 4000, img: 'cargo.jpg', sizes: ['30','32','34','36']},
+            {id: 6, name: 'Chemise Satinée Navy', price: 3200, img: 'chemise.jpg', sizes: ['S','M','L','XL']},
+            {id: 7, name: 'Joggers Tech Fleece', price: 3000, img: 'jogger.jpg', sizes: ['S','M','L','XL']},
+            {id: 8, name: 'Manteau Shearling', price: 11000, img: 'manteau.jpg', sizes: ['M','L','XL']}
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('adem_cart')) || [];
+
+        function renderProducts() {
+            document.getElementById('product-grid').innerHTML = products.map(product => `
+                <div class="glassmorphism p-8 rounded-3xl group hover:shadow-2xl cursor-pointer" data-aos="fade-up">
+                    <img src="${product.img}" class="w-full h-80 object-cover rounded-2xl mb-6 group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://via.placeholder.com/400x500?text=Image+Boutique'">
+                    <h3 class="font-mont text-2xl font-bold mb-4 group-hover:text-gold transition-colors">${product.name}</h3>
+                    <select id="size-${product.id}" class="glassmorphism p-4 rounded-xl w-full mb-6 text-lg bg-zinc-900 border-none text-white">
+                        ${product.sizes.map(size => `<option value="${size}">${size}</option>`).join('')}
+                    </select>
+                    <div class="text-3xl font-mont font-black text-gold mb-6">${product.price.toLocaleString()} DZD</div>
+                    <button onclick="addToCart(${product.id})" class="w-full gradient-gold text-black font-bold py-4 rounded-2xl uppercase tracking-wider shadow-xl hover:shadow-gold/50 transform hover:-translate-y-1 transition-all">
+                        Ajouter au Panier
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const size = document.getElementById(`size-${id}`).value;
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id && item.size === size);
+            
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, size, qty: 1 });
+            }
+            
+            localStorage.setItem('adem_cart', JSON.stringify(cart));
+            updateCartCount();
+            alert('Ajouté au panier !');
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cart-count');
+            badge.textContent = count;
+            badge.style.display = count > 0 ? 'flex' : 'none';
+        }
+
+        function toggleCart() {
+            document.body.classList.toggle('cart-open');
+            document.getElementById('cart-overlay').classList.toggle('hidden');
+            if (document.body.classList.contains('cart-open')) renderCartSidebar();
+        }
+
+        function renderCartSidebar() {
+            const itemsEl = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '<div class="text-center py-12 opacity-50"><p>Panier vide</p></div>';
+                document.getElementById('cart-total').textContent = '0 DZD';
+                return;
+            }
+
+            itemsEl.innerHTML = cart.map((item, index) => `
+                <div class="glassmorphism p-6 rounded-2xl flex items-center gap-4">
+                    <img src="${item.img}" class="w-20 h-20 object-cover rounded-xl">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-sm">${item.name}</h4>
+                        <p class="text-xs opacity-75">Taille: ${item.size}</p>
+                        <p class="text-gold font-bold">${item.price.toLocaleString()} DZD</p>
+                    </div>
+                    <button onclick="removeItem(${index})" class="text-red-500 text-xs">Retirer</button>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById('cart-total').textContent = total.toLocaleString() + ' DZD';
+            
+            // Lien WhatsApp configuré
+            const message = encodeURIComponent(`Bonjour Boutique Adem, je souhaite commander :\n${cart.map(item => `- ${item.name} (Taille: ${item.size}) x${item.qty}`).join('\n')}\nTotal : ${total.toLocaleString()} DZD`);
+            document.getElementById('whatsapp-btn').href = `https://wa.me/213672162788?text=${message}`;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('adem_cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCartSidebar();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartCount();
+            lucide.createIcons();
+            AOS.init({duration: 1000, once: true});
+        });
+    </script>
+</body>
+</html>
